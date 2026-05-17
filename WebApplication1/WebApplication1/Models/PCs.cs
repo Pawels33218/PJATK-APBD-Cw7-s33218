@@ -6,7 +6,7 @@ namespace WebApplication1.Models;
 
 
 
-public class PC
+public class PCs
 {
     public int Id { get; set; }
     public string Name { get; set; }
@@ -15,5 +15,5 @@ public class PC
     public DateTime CreatedAt { get; set; }
     public int Stock { get; set; }
     
-    public ICollection<PCComponent> PcComponents { get; set; }  = new List<PCComponent>();
+    public ICollection<PCComponents> PcComponent { get; set; }  = new List<PCComponents>();
 }

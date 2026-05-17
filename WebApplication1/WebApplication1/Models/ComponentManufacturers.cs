@@ -1,11 +1,11 @@
 ﻿namespace WebApplication1.Models;
 
-public class ComponentManufacturer
+public class ComponentManufacturers
 {
     public int Id { get; set; }
     public string Abbreviation { get; set; }
     public string FullName { get; set; }
     public DateTime FoundationDate { get; set; }
     
-    public ICollection<Component> Components { get; set; } = new List<Component>();
+    public ICollection<Components> Component { get; set; } = new List<Components>();
 }

@@ -1,6 +1,6 @@
 ﻿namespace WebApplication1.Models;
 
-public class Component
+public class Components
 {
     public string Code  { get; set; }
     public string Name { get; set; }
@@ -8,7 +8,7 @@ public class Component
     public int ComponentManufacturersId { get; set; }
     public int ComponentTypesId  { get; set; }
     
-    public ComponentType ComponentTypes { get; set; }
-    public ComponentManufacturer ComponentManufacturers { get; set; }
-    public ICollection<PCComponent> PcComponents { get; set; }  = new List<PCComponent>();
+    public ComponentTypes ComponentType { get; set; }
+    public ComponentManufacturers ComponentManufacturer { get; set; }
+    public ICollection<PCComponents> PcComponent { get; set; }  = new List<PCComponents>();
 }

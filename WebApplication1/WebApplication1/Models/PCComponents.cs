@@ -1,11 +1,11 @@
 ﻿namespace WebApplication1.Models;
 
-public class PCComponent
+public class PCComponents
 {
     public int PcId { get; set; }
     public string ComponentCode { get; set; }
     public int Amount { get; set; }
     
-    public PC PC { get; set; } 
-    public Component Component { get; set; } 
+    public PCs PCs { get; set; } 
+    public Components Component { get; set; } 
 }
