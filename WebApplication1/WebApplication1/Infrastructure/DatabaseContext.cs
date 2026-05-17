@@ -5,6 +5,11 @@ namespace WebApplication1.Infrastructure;
 
 public class DatabaseContext(DbContextOptions opt) : DbContext(opt)
 {
+    public DbSet<PCs> PCs { get; set; }
+    public DbSet<Components> Components { get; set; }
+    public DbSet<PCComponents> PcComponents { get; set; }
+    public DbSet<ComponentTypes> ComponentTypes { get; set; }
+    public DbSet<ComponentManufacturers> ComponentManufacturers { get; set; }
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
@@ -38,7 +43,7 @@ public class DatabaseContext(DbContextOptions opt) : DbContext(opt)
         {
             opt.HasKey(x => x.Code);
             opt.ToTable("Components");
-            opt.Property(x => x.Code).HasColumnType("char{10");
+            opt.Property(x => x.Code).HasColumnType("char(10)");
             opt.Property(x => x.Name).IsRequired().HasMaxLength(300);
             opt.Property(x => x.Description).HasColumnType("nvarchar(max)");
             opt.HasOne(x => x.ComponentManufacturers)
@@ -53,7 +58,7 @@ public class DatabaseContext(DbContextOptions opt) : DbContext(opt)
         {
             opt.HasKey(x => new { x.PCId, x.ComponentCode });
             opt.ToTable("PCComponents");
-            opt.Property(x => x.ComponentCode).HasColumnType("char{10");
+            opt.Property(x => x.ComponentCode).HasColumnType("char(10)");
             
             opt.HasOne(x=>x.PCs)
                 .WithMany(x=>x.PCComponent)
