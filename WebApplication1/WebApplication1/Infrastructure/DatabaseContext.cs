@@ -33,6 +33,37 @@ public class DatabaseContext(DbContextOptions opt) : DbContext(opt)
             opt.Property(x=>x.FullName).IsRequired().HasMaxLength(300);
             opt.Property(x => x.FoundationDate).HasColumnType("date");
         });
+        
+        modelBuilder.Entity<Components>(opt =>
+        {
+            opt.HasKey(x => x.Code);
+            opt.ToTable("Components");
+            opt.Property(x => x.Code).HasColumnType("char{10");
+            opt.Property(x => x.Name).IsRequired().HasMaxLength(300);
+            opt.Property(x => x.Description).HasColumnType("nvarchar(max)");
+            opt.HasOne(x => x.ComponentManufacturers)
+                .WithMany(x => x.Component)
+                .HasForeignKey(x => x.ComponentManufacturersId);
+            opt.HasOne(x => x.ComponentTypes)
+                .WithMany(x => x.Component)
+                .HasForeignKey(x => x.ComponentTypesId);
+        });
+
+        modelBuilder.Entity<PCComponents>(opt =>
+        {
+            opt.HasKey(x => new { x.PCId, x.ComponentCode });
+            opt.ToTable("PCComponents");
+            opt.Property(x => x.ComponentCode).HasColumnType("char{10");
+            
+            opt.HasOne(x=>x.PCs)
+                .WithMany(x=>x.PCComponent)
+                .HasForeignKey(x=>x.PCId);
+            
+            opt.HasOne(x => x.Components)
+                .WithMany(x => x.PCComponent)
+                .HasForeignKey(x => x.ComponentCode);
+
+        });
     }
     
 }

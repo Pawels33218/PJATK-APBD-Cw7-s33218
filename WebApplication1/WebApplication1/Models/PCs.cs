@@ -12,5 +12,5 @@ public class PCs
     public DateTime CreatedAt { get; set; }
     public int Stock { get; set; }
 
-    public IEnumerable<PCComponents> PcComponent { get; set; } = [];
+    public IEnumerable<PCComponents> PCComponent { get; set; } = [];
 }
