@@ -10,5 +10,5 @@ public class Components
     
     public ComponentTypes ComponentTypes { get; set; }
     public ComponentManufacturers ComponentManufacturers { get; set; }
-    public IEnumerable<PCComponents> PCComponent { get; set; } = [];
+    public ICollection<PCComponents> PCComponent { get; set; } = new List<PCComponents>();
 }

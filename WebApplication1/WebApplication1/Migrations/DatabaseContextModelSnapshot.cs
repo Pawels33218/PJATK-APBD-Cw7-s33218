@@ -46,6 +46,29 @@ namespace WebApplication1.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("ComponentManufacturers", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Abbreviation = "AMD",
+                            FoundationDate = new DateTime(1969, 5, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            FullName = "Advanced Micro Devices"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Abbreviation = "NV",
+                            FoundationDate = new DateTime(1993, 4, 5, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            FullName = "NVIDIA Corporation"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Abbreviation = "INT",
+                            FoundationDate = new DateTime(1968, 7, 18, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            FullName = "Intel Corporation"
+                        });
                 });
 
             modelBuilder.Entity("WebApplication1.Models.ComponentTypes", b =>
@@ -69,6 +92,26 @@ namespace WebApplication1.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("ComponentTypes", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Abbreviation = "CPU",
+                            Name = "Central Processing Unit"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Abbreviation = "GPU",
+                            Name = "Graphics Processing Unit"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Abbreviation = "RAM",
+                            Name = "Random Access Memory"
+                        });
                 });
 
             modelBuilder.Entity("WebApplication1.Models.Components", b =>
@@ -98,6 +141,32 @@ namespace WebApplication1.Migrations
                     b.HasIndex("ComponentTypesId");
 
                     b.ToTable("Components", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Code = "COMP000001",
+                            ComponentManufacturersId = 1,
+                            ComponentTypesId = 1,
+                            Description = "6-core, 12-thread CPU",
+                            Name = "Ryzen 5 5600X"
+                        },
+                        new
+                        {
+                            Code = "COMP000002",
+                            ComponentManufacturersId = 2,
+                            ComponentTypesId = 2,
+                            Description = "12GB GDDR6 GPU",
+                            Name = "RTX 3060"
+                        },
+                        new
+                        {
+                            Code = "COMP000003",
+                            ComponentManufacturersId = 3,
+                            ComponentTypesId = 1,
+                            Description = "6-core processor",
+                            Name = "Core i5-12400F"
+                        });
                 });
 
             modelBuilder.Entity("WebApplication1.Models.PCComponents", b =>
@@ -116,6 +185,26 @@ namespace WebApplication1.Migrations
                     b.HasIndex("ComponentCode");
 
                     b.ToTable("PCComponents", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            PCId = 1,
+                            ComponentCode = "COMP000001",
+                            Amount = 1
+                        },
+                        new
+                        {
+                            PCId = 1,
+                            ComponentCode = "COMP000002",
+                            Amount = 1
+                        },
+                        new
+                        {
+                            PCId = 2,
+                            ComponentCode = "COMP000003",
+                            Amount = 1
+                        });
                 });
 
             modelBuilder.Entity("WebApplication1.Models.PCs", b =>
@@ -146,6 +235,35 @@ namespace WebApplication1.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("PCs", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            CreatedAt = new DateTime(2026, 5, 8, 9, 0, 0, 0, DateTimeKind.Unspecified),
+                            Name = "Gaming Beast X",
+                            Stock = 5,
+                            Warranty = 36,
+                            Weight = 12.5
+                        },
+                        new
+                        {
+                            Id = 2,
+                            CreatedAt = new DateTime(2026, 4, 15, 13, 30, 0, 0, DateTimeKind.Unspecified),
+                            Name = "Office Mini Pro",
+                            Stock = 12,
+                            Warranty = 24,
+                            Weight = 4.2000000000000002
+                        },
+                        new
+                        {
+                            Id = 3,
+                            CreatedAt = new DateTime(2026, 5, 10, 10, 0, 0, 0, DateTimeKind.Unspecified),
+                            Name = "Home Multimedia",
+                            Stock = 3,
+                            Warranty = 24,
+                            Weight = 8.0
+                        });
                 });
 
             modelBuilder.Entity("WebApplication1.Models.Components", b =>

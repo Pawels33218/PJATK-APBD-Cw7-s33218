@@ -1,39 +1,86 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using WebApplication1.DTOs;
+using WebApplication1.Services;
 
 namespace WebApplication1.Controllers;
 
-[Route("api/[controller]")]
+[Route("api/pcs")]
 [ApiController]
 public class PcController : ControllerBase
 {
+    private readonly IPcService _pcService;
     
-    [HttpGet]
-    public async Task<IActionResult> GetAll(CancellationToken cancellationToken)
+    public PcController(IPcService pcService)
     {
-        return Ok(await service.GetAllAsync(cancellationToken));
+        _pcService = pcService;
+    }
+
+    // GET api/pcs
+    [HttpGet]
+    public async Task<ActionResult<IEnumerable<PcDto>>> GetAllPCs()
+    {
+        var result = await _pcService.GetAllPCsAsync();
+        return Ok(result);
     }
     
-    [HttpGet("{id:int}")]
-    public async Task<IActionResult> GetAll(CancellationToken cancellationToken)
+    // GET api/pcs/{id}/components
+    [HttpGet("{id}/components")]
+    public async Task<ActionResult<PcByIdDto>> GetComponents([FromRoute] int id)
     {
-        return Ok(await service.GetAllAsync(cancellationToken));
+        var pcDetails = await _pcService.GetPCDetailsByIdAsync(id);
+        
+        if (pcDetails == null)
+        {
+            return NotFound(new { message = $"Computer with ID = {id} not found." });
+        }
+        return Ok(pcDetails);
     }
     
-    [HttpGet]
-    public async Task<IActionResult> GetAll(CancellationToken cancellationToken)
+    // POST api/pcs
+    [HttpPost]
+    public async Task<ActionResult<PcDto>> CreatePC([FromBody] PcRequestDto request)
     {
-        return Ok(await service.GetAllAsync(cancellationToken));
+        if (!ModelState.IsValid)
+        {
+            return BadRequest(ModelState);
+        }
+
+        var createdPc = await _pcService.CreatePCAsync(request);
+        
+        // Wskazuje na akcję GetComponents, przekazując ID nowo utworzonego komputera
+        return CreatedAtAction(nameof(GetComponents), new { id = createdPc.Id }, createdPc);
     }
     
-    [HttpGet]
-    public async Task<IActionResult> GetAll(CancellationToken cancellationToken)
+    // PUT api/pcs/{id}
+    [HttpPut("{id}")]
+    public async Task<IActionResult> UpdatePC([FromRoute] int id, [FromBody] PcUpdateRequestDto request)
     {
-        return Ok(await service.GetAllAsync(cancellationToken));
+        if (!ModelState.IsValid)
+        {
+            return BadRequest(ModelState);
+        }
+
+        var updated = await _pcService.UpdatePCAsync(id, request);
+            
+        if (!updated)
+        {
+            return NotFound(new { message = $"Computer with ID = {id} not found." });
+        }
+
+        return Ok(new { message = "Computer details updated successfully." });
     }
-    
-    [HttpGet]
-    public async Task<IActionResult> GetAll(CancellationToken cancellationToken)
+
+    // DELETE api/pcs/{id}
+    [HttpDelete("{id}")]
+    public async Task<IActionResult> DeletePC([FromRoute] int id)
     {
-        return Ok(await service.GetAllAsync(cancellationToken));
+        var deleted = await _pcService.DeletePCAsync(id);
+
+        if (!deleted)
+        {
+            return NotFound(new { message = $"Computer with ID = {id} not found." });
+        }
+
+        return NoContent();
     }
 }

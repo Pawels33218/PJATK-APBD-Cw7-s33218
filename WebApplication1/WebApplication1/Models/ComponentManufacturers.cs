@@ -8,5 +8,5 @@ public class ComponentManufacturers
     public DateTime FoundationDate { get; set; }
 
 
-    public IEnumerable<Components> Component { get; set; } = [];
+    public ICollection<Components> Component { get; set; } = new List<Components>();
 }

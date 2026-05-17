@@ -6,5 +6,5 @@ public class ComponentTypes
     public string Abbreviation { get; set; } =  string.Empty;
     public string Name { get; set; } =  string.Empty;
 
-    public IEnumerable<Components> Component { get; set; } = [];
+    public ICollection<Components> Component { get; set; } = new List<Components>();
 }
