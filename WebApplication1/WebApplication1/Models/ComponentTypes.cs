@@ -3,8 +3,8 @@
 public class ComponentTypes
 {
     public int Id { get; set; }
-    public string Abbreviation { get; set; }
-    public string Name { get; set; }
-    
-    public ICollection<Components> Component { get; set; } = new List<Components>();
+    public string Abbreviation { get; set; } =  string.Empty;
+    public string Name { get; set; } =  string.Empty;
+
+    public IEnumerable<Components> Component { get; set; } = [];
 }
